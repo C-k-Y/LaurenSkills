@@ -45,6 +45,8 @@ description: Onboard or adapt LLM text accuracy/evaluation datasets into AISBenc
 
 读取 [代码模式](references/code-patterns.md)，以当前仓库实现为准。常见落点是 dataset、任务配置、单测及模块导出；优先复用已有组件，不强制新增 evaluator 或采用三合一文件。
 
+提交前按代码参考中的“审查前检查”核对数值异常、配置变体、许可及双语文档。
+
 检查点：真实公开符号可导入；目标配置可被当前配置管理器发现并加载；字段、注册方式及组件引用一致。
 
 ## 阶段 4 — 测试
