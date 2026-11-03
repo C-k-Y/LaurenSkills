@@ -6,7 +6,7 @@
 
 指导 AISBench 的 LLM 文本数据集需求核实、官方协议调研、详设、代码接入、测试、分层验收及按需贡献上游。覆盖文本问答、数学、选择题、分类与摘要；不覆盖多模态、Embedding/Reranker、Agent 执行环境或性能压测。
 
-本次存档日期：2026-11-03，包含 CMATH（issue #625）和 SimpleQA Verified（issue #612）试点后的流程修订。源码目录包含主文件及五个参考文档，不包含数据、凭据或内部试跑日志。
+本次存档日期：2026-11-03，包含 CMATH（issue #625）和 SimpleQA Verified（issue #612）试点后的流程修订。源码目录包含主文件及四个参考文档，不包含数据、凭据或内部试跑日志。
 
 复制完整 `skills/aisbench-dataset-onboarding/` 目录到目标 Agent 的技能目录后，明确调用：
 
