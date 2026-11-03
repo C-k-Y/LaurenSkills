@@ -1,5 +1,21 @@
 # Lauren Skills
 
+## aisbench-dataset-onboarding：LLM 文本精度数据集接入
+
+[技能源码](skills/aisbench-dataset-onboarding/SKILL.md) · [ZIP 包](packages/aisbench-dataset-onboarding.zip)
+
+指导 AISBench 的 LLM 文本数据集需求核实、官方协议调研、详设、代码接入、测试、分层验收及按需贡献上游。覆盖文本问答、数学、选择题、分类与摘要；不覆盖多模态、Embedding/Reranker、Agent 执行环境或性能压测。
+
+本次存档日期：2026-11-03，包含 CMATH（issue #625）和 SimpleQA Verified（issue #612）试点后的流程修订。源码目录包含主文件及五个参考文档，不包含数据、凭据或内部试跑日志。
+
+复制完整 `skills/aisbench-dataset-onboarding/` 目录到目标 Agent 的技能目录后，明确调用：
+
+```text
+使用 aisbench-dataset-onboarding，处理 AISBench/benchmark 的数据集接入 issue，并按验收证据报告完成状态。
+```
+
+完整验证需要仓库读写、命令执行、可用模型服务及兼容的运行环境；PR 创建和实际合入分别报告状态。
+
 ## detailed-design：详细设计文档
 
 根据需求、实际代码与官方资料编写技术详细设计。内置 XML／Word 模板，支持飞书文档、本地 Word 以及 GitHub Feature Request 创建、更新和详设同步，覆盖架构、代码范围、数据适配、协议兼容、验收和测试。
