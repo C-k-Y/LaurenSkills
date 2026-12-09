@@ -73,6 +73,20 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 | [develop-autoeval](skills/develop-autoeval/SKILL.md) | 开发功能、修复缺陷或接续已有分支，验证受影响的功能并整理中文 PR。 | 使用 `$develop-autoeval` 接续当前 AutoEval 分支，运行相关测试并整理中文 PR 草稿。 |
 | [deploy-autoeval](skills/deploy-autoeval/SKILL.md) | 在 Linux 内网或 Windows 本地部署平台，制作离线升级包，执行测评验收或恢复服务。 | 使用 `$deploy-autoeval` 为当前 AutoEval 版本编写 Linux 内网离线升级方案，列出备份、验收和恢复步骤。 |
 
+## quantize-and-evaluate：模型量化与对照测评
+
+[技能源码](skills/quantize-and-evaluate/SKILL.md) · [离线配对示例](skills/quantize-and-evaluate/examples/pair.json)
+
+在 Ascend 上生成或接收量化权重，通过 AutoEval 对原始模型和量化模型执行同条件精度与性能测评。报告关联两侧权重、服务和任务记录，并复算精度百分点差与输出吞吐倍数。
+
+复制完整 `skills/quantize-and-evaluate/` 目录后，按需调用：
+
+```text
+使用 $quantize-and-evaluate 对照原始与量化模型的精度和吞吐，核对两侧服务实际加载的权重，并交付可复算的报告。
+```
+
+在该技能目录运行 `python scripts/compare_pair.py examples/pair.json` 可离线验证报告计算。示例使用合成数据；真实量化和平台测评需要适配的设备、模型与执行环境。
+
 ## 适配到不同 Coding Agent
 
 本技能的可复用部分是 `SKILL.md`、`references/`、`assets/` 和 `scripts/`。迁移过程主要是**安装目录、调用入口和工具权限适配**，不需要为每个 Agent 重写详细设计模板。`agents/openai.yaml` 是 Codex 的界面元数据，不作为其他 Agent 的配置文件。
