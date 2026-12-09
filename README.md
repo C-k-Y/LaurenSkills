@@ -6,6 +6,16 @@
 
 > 使用 `$quantize-autoeval`，读取指定模型的配置，根据目标设备和推理后端生成初版量化方案。收到原始模型和候选模型的 AutoEval 报告后，逐项比较精度、内存和时延，给出下一轮配置或达标结论。
 
+已有 Ascend 量化权重时，可从[核对服务绑定](skills/quantize-autoeval/references/execution.md)开始。按[配对记录格式](skills/quantize-autoeval/references/pair-record.md)冻结业务门槛，分别回读原始与候选的精度、性能结果。报告逐项列出精度损失、吞吐收益、时延或峰值内存是否达标，超限项用于决定下一轮要验证的改动。
+
+从技能目录运行离线示例（Python 3.9+）：
+
+```bash
+python scripts/compare_pair.py examples/pair.json
+```
+
+[示例记录](skills/quantize-autoeval/examples/pair.json)使用合成数据，可直接用 ZIP 复算。原 `$quantize-and-evaluate` 调用由 `$quantize-autoeval` 接续；使用旧命令的完整仓库仍可从原路径运行。
+
 ## aisbench-dataset-onboarding：LLM 文本精度数据集接入
 
 [技能源码](skills/aisbench-dataset-onboarding/SKILL.md) · [ZIP 包](packages/aisbench-dataset-onboarding.zip)
@@ -78,20 +88,6 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 | --- | --- | --- |
 | [develop-autoeval](skills/develop-autoeval/SKILL.md) | 开发功能、修复缺陷或接续已有分支，验证受影响的功能并整理中文 PR。 | 使用 `$develop-autoeval` 接续当前 AutoEval 分支，运行相关测试并整理中文 PR 草稿。 |
 | [deploy-autoeval](skills/deploy-autoeval/SKILL.md) | 在 Linux 内网或 Windows 本地部署平台，制作离线升级包，执行测评验收或恢复服务。 | 使用 `$deploy-autoeval` 为当前 AutoEval 版本编写 Linux 内网离线升级方案，列出备份、验收和恢复步骤。 |
-
-## quantize-and-evaluate：模型量化与对照测评
-
-[技能源码](skills/quantize-and-evaluate/SKILL.md) · [离线配对示例](skills/quantize-and-evaluate/examples/pair.json)
-
-在 Ascend 上生成或接收量化权重，通过 AutoEval 对原始模型和量化模型执行同条件精度与性能测评。报告关联两侧权重、服务和任务记录，并复算精度百分点差与输出吞吐倍数。
-
-复制完整 `skills/quantize-and-evaluate/` 目录后，按需调用：
-
-```text
-使用 $quantize-and-evaluate 对照原始与量化模型的精度和吞吐，核对两侧服务实际加载的权重，并交付可复算的报告。
-```
-
-在该技能目录运行 `python scripts/compare_pair.py examples/pair.json` 可离线验证报告计算。示例使用合成数据；真实量化和平台测评需要适配的设备、模型与执行环境。
 
 ## 适配到不同 Coding Agent
 
