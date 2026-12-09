@@ -1,0 +1,21 @@
+name: Skill CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate skills and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -m venv "$RUNNER_TEMP/skill-ci"
+      - run: '"$RUNNER_TEMP/skill-ci/bin/python" -m pip install PyYAML==6.0.3'
+      - run: '"$RUNNER_TEMP/skill-ci/bin/python" .github/scripts/validate_skills.py'
