@@ -64,6 +64,15 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 
 技能源码位于 `skills/`，ZIP 和 .skill 分发包位于 `packages/`。
 
+## AutoEval 开发与部署
+
+按任务选择技能，将对应的完整目录复制到 Agent 的技能目录。
+
+| 技能 | 用途 | 调用示例 |
+| --- | --- | --- |
+| [develop-autoeval](skills/develop-autoeval/SKILL.md) | 开发功能、修复缺陷或接续已有分支，验证受影响的功能并整理中文 PR。 | 使用 `$develop-autoeval` 接续当前 AutoEval 分支，运行相关测试并整理中文 PR 草稿。 |
+| [deploy-autoeval](skills/deploy-autoeval/SKILL.md) | 在 Linux 内网或 Windows 本地部署平台，制作离线升级包，执行测评验收或恢复服务。 | 使用 `$deploy-autoeval` 为当前 AutoEval 版本编写 Linux 内网离线升级方案，列出备份、验收和恢复步骤。 |
+
 ## 适配到不同 Coding Agent
 
 本技能的可复用部分是 `SKILL.md`、`references/`、`assets/` 和 `scripts/`。迁移过程主要是**安装目录、调用入口和工具权限适配**，不需要为每个 Agent 重写详细设计模板。`agents/openai.yaml` 是 Codex 的界面元数据，不作为其他 Agent 的配置文件。
