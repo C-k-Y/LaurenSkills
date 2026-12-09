@@ -8,6 +8,17 @@ from pathlib import Path
 from string import hexdigits
 
 
+# An increase rule uses the difference from baseline; an absolute rule uses the candidate value.
+PERFORMANCE_LIMITS = {
+    "max_ttft_p50_ms": ("ttft_p50_ms", False),
+    "max_tpot_p50_ms": ("tpot_p50_ms", False),
+    "max_peak_memory_gib": ("peak_memory_gib", False),
+    "max_ttft_increase_ms": ("ttft_p50_ms", True),
+    "max_tpot_increase_ms": ("tpot_p50_ms", True),
+    "max_peak_memory_increase_gib": ("peak_memory_gib", True),
+}
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -79,6 +90,42 @@ def summarize(side, samples, requests):
     return summary
 
 
+def evaluate_limits(limits, accuracy_loss, sample_count, tokens_ratio, baseline_perf, candidate_perf):
+    """Return the individual verdict for every configured requirement."""
+    if limits is None:
+        return {}
+    require(isinstance(limits, dict) and limits, "thresholds must contain at least one rule")
+    numerator, denominator = tokens_ratio
+    results = {}
+    for rule in limits:
+        limit = number(limits, rule)
+        observed = None
+        passed = None
+        if rule == "max_accuracy_loss_pp":
+            require(limit <= 100, "invalid max_accuracy_loss_pp")
+            observed = accuracy_loss / sample_count
+            passed = accuracy_loss <= limit * sample_count
+        elif rule == "min_throughput_ratio":
+            require(limit > 0, "invalid min_throughput_ratio")
+            if denominator:
+                observed = numerator / denominator
+                passed = numerator >= limit * denominator
+        else:
+            require(rule in PERFORMANCE_LIMITS, f"unsupported threshold: {rule}")
+            field, compare_increase = PERFORMANCE_LIMITS[rule]
+            value = candidate_perf[field]
+            baseline = baseline_perf[field]
+            if value is not None and (not compare_increase or baseline is not None):
+                observed = value - baseline if compare_increase else value
+                passed = observed <= limit
+        if passed is None:
+            status = "incomplete"
+        else:
+            status = "pass" if passed else "fail"
+        results[rule] = {"observed": None if observed is None else float(observed), "status": status}
+    return results
+
+
 def compare(record):
     require(record["schema_version"] == 1 and type(record["schema_version"]) is int, "unknown schema_version")
     require(record["evidence_type"] in ("fixture", "measurement"), "invalid evidence_type")
@@ -118,25 +165,22 @@ def compare(record):
     denominator = Decimal(bp["output_tokens"]) * qp["elapsed_s"]
     ratio = round(float(numerator / denominator), 6) if denominator else None
     limits = record.get("thresholds")
-    status = "not_assessed"
-    if left["failed_requests"] or right["failed_requests"] or ratio is None:
+    checks = evaluate_limits(limits, -100 * diff, len(samples), (numerator, denominator), bp, qp)
+    verdicts = {check["status"] for check in checks.values()}
+    if left["failed_requests"] or right["failed_requests"] or ratio is None or "incomplete" in verdicts:
         status = "incomplete"
-    if limits is not None:
-        loss = number(limits, "max_accuracy_loss_pp")
-        gain = number(limits, "min_throughput_ratio")
-        require(loss <= 100 and gain > 0, "invalid thresholds")
-        if status != "incomplete":
-            meets = -100 * diff <= loss * len(samples) and numerator >= gain * denominator
-            status = "pass" if meets else "fail"
+    elif "fail" in verdicts:
+        status = "fail"
+    else:
+        status = "pass" if checks else "not_assessed"
     return {
         "evidence_type": record["evidence_type"], "scope": record["scope"],
         "model_revision": label(record["model_revision"], "model_revision"),
         "parent_weights_sha256": parent, "recipe_sha256": config, "quantizer_version": toolchain,
         **fingerprints, "baseline": left, "quantized": right,
         "accuracy_delta_pp": round(100 * diff / len(samples), 6), "throughput_ratio": ratio,
-        "thresholds": None if limits is None else {"max_accuracy_loss_pp": float(loss),
-                                                   "min_throughput_ratio": float(gain)},
-        "threshold_status": status,
+        "thresholds": None if limits is None else {rule: float(limit) for rule, limit in limits.items()},
+        "threshold_results": checks, "threshold_status": status,
     }
 
 

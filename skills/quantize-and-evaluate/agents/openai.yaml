@@ -1,4 +1,4 @@
 interface:
-  display_name: "模型量化与对照测评"
-  short_description: "通过 AutoEval 对照原始与量化权重，复算精度损失和推理性能收益"
-  default_prompt: "使用 $quantize-and-evaluate 为原始和量化模型制定同条件测评方案，并说明需要保存哪些证据。"
+  display_name: "量化测评（旧版入口）"
+  short_description: "兼容已有的配对测评调用，通过 quantize-autoeval 继续处理"
+  default_prompt: "使用 $quantize-and-evaluate 按原来的配对记录继续核验量化测评结果。"
