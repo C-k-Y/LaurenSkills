@@ -1,0 +1,19 @@
+name: Verify skill releases
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Compare published packages with source
+        run: python3 scripts/skill_packages.py
+      - name: Run quantization comparison tests
+        run: python3 -m unittest discover -s skills/quantize-autoeval/tests -v

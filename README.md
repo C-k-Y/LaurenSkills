@@ -80,9 +80,13 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 
 技能源码位于 `skills/`，ZIP 和 .skill 分发包位于 `packages/`。
 
+维护发布包时，先暂存对应的技能源码，再运行 `python scripts/skill_packages.py --build <技能名>` 重新打包。单独运行 `python scripts/skill_packages.py` 可核对全部已发布包的文件清单和内容。
+
 ## AutoEval 开发与部署
 
 按任务选择技能，将对应的完整目录复制到 Agent 的技能目录。
+
+开发任务需要交接部署验收时，请将 `deploy-autoeval` 与 `develop-autoeval` 放在同一级目录。仅安装开发技能时，仍可完成代码修改和本地验证。
 
 | 技能 | 用途 | 调用示例 |
 | --- | --- | --- |
