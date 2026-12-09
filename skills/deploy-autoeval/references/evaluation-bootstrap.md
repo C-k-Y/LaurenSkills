@@ -169,7 +169,7 @@ docker run --rm --pull=never --network none --user "$(id -u):$(id -g)" \
     /opt/venvs/harbor/bin/python -c "from automationbench_adapter.agent import AutomationBenchOfficialAgent; from harbor.agents.installed.mini_swe_agent import MiniSweAgent; from harbor.agents.factory import AgentFactory, AgentName; assert AgentFactory.get_agent_class(AgentName.MINI_SWE_AGENT) is MiniSweAgent"'
 ~~~
 
-历史发布按当时记录的镜像 ID 核对。新 DeepSWE 的源码组合、基础镜像、节点 UID/GID、离线包和验证入口见[原生 DeepSWE 构建](../../../docs/deepswe-task-deployment.md#原生-deepswe-构建)。导出新版启动配置包时，核对 `source.adaptor_revision` 与候选 Runner 的实际版本一致。
+历史发布按当时记录的镜像 ID 核对。新 DeepSWE 的源码组合、基础镜像、节点 UID/GID、离线包和验证入口见目标 AutoEval 仓库所选提交的 `docs/deepswe-task-deployment.md`「原生 DeepSWE 构建」章节。导出新版启动配置包时，核对 `source.adaptor_revision` 与候选 Runner 的实际版本一致。
 
 ## 5. 用目标身份编译、预检、提交和回读
 
