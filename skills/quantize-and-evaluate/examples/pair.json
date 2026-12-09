@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "evidence_type": "fixture",
+  "scope": "lite",
+  "model_revision": "demo-text-model@fixture-v1",
+  "calibration_ids": [
+    "demo/cal/01"
+  ],
+  "tuning_ids": [
+    "demo/tune/01"
+  ],
+  "holdout_ids": [
+    "demo/test/01",
+    "demo/test/02",
+    "demo/test/03",
+    "demo/test/04"
+  ],
+  "expected_requests": 4,
+  "thresholds": {
+    "max_accuracy_loss_pp": 0,
+    "min_throughput_ratio": 1.2
+  },
+  "baseline": {
+    "format": "BF16",
+    "loaded_format": "BF16",
+    "weights_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "loaded_weights_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "weight_bytes": 2000000,
+    "service_binding": "fixture-binding-baseline",
+    "loading_evidence": "fixture://baseline/weights",
+    "accuracy_protocol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hardware_runtime_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "workload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "accuracy": {
+      "run_id": "baseline-acc-run",
+      "report_id": "baseline-acc-report",
+      "artifact": "fixture://baseline/cases",
+      "cases": {
+        "demo/test/01": "correct",
+        "demo/test/02": "correct",
+        "demo/test/03": "correct",
+        "demo/test/04": "missing"
+      }
+    },
+    "performance": {
+      "run_id": "baseline-perf-run",
+      "report_id": "baseline-perf-report",
+      "artifact": "fixture://baseline/perf",
+      "attempted": 4,
+      "succeeded": 4,
+      "output_tokens": 200,
+      "elapsed_s": 10,
+      "ttft_p50_ms": 64,
+      "tpot_p50_ms": 12,
+      "peak_memory_gib": 16
+    }
+  },
+  "quantized": {
+    "format": "W8A8",
+    "loaded_format": "W8A8",
+    "weights_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "loaded_weights_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "weight_bytes": 1100000,
+    "service_binding": "fixture-binding-quantized",
+    "loading_evidence": "fixture://quantized/weights",
+    "accuracy_protocol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hardware_runtime_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "workload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "accuracy": {
+      "run_id": "quantized-acc-run",
+      "report_id": "quantized-acc-report",
+      "artifact": "fixture://quantized/cases",
+      "cases": {
+        "demo/test/01": "correct",
+        "demo/test/02": "correct",
+        "demo/test/03": "correct",
+        "demo/test/04": "missing"
+      }
+    },
+    "performance": {
+      "run_id": "quantized-perf-run",
+      "report_id": "quantized-perf-report",
+      "artifact": "fixture://quantized/perf",
+      "attempted": 4,
+      "succeeded": 4,
+      "output_tokens": 250,
+      "elapsed_s": 10,
+      "ttft_p50_ms": 50,
+      "tpot_p50_ms": 9,
+      "peak_memory_gib": 11
+    },
+    "parent_weights_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "recipe_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "quantizer_version": "fixture/msmodelslim-v1"
+  }
+}
