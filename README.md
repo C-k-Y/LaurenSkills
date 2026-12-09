@@ -1,5 +1,11 @@
 # Lauren Skills
 
+## 模型量化与 AutoEval 调优
+
+复制 [quantize-autoeval](skills/quantize-autoeval/) 技能目录或解压 [ZIP 包](packages/quantize-autoeval.zip) 到目标 Agent 的技能目录。
+
+> 使用 `$quantize-autoeval`，读取指定模型的配置，根据目标设备和推理后端生成初版量化方案。收到原始模型和候选模型的 AutoEval 报告后，逐项比较精度、内存和时延，给出下一轮配置或达标结论。
+
 ## aisbench-dataset-onboarding：LLM 文本精度数据集接入
 
 [技能源码](skills/aisbench-dataset-onboarding/SKILL.md) · [ZIP 包](packages/aisbench-dataset-onboarding.zip)
