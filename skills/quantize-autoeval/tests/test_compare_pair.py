@@ -104,3 +104,48 @@ class PairReportTests(unittest.TestCase):
     def test_demo_cannot_be_relabelled_as_measured(self):
         self.data["evidence_type"] = "measurement"
         self.rejected("fixture evidence")
+
+    def test_ttft_regression_despite_throughput_gain(self):
+        self.data["quantized"]["performance"]["ttft_p50_ms"] = 100
+        result = self.report()
+        self.assertEqual(result["throughput_ratio"], 1.25)
+        self.assertEqual(result["threshold_results"]["min_throughput_ratio"]["status"], "pass")
+        self.assertEqual(result["threshold_results"]["max_ttft_increase_ms"],
+                         {"observed": 36, "status": "fail"})
+        self.assertEqual(result["threshold_status"], "fail")
+
+    def test_latency_and_memory_constraints(self):
+        for field, absolute, increase in (
+            ("ttft_p50_ms", "max_ttft_p50_ms", "max_ttft_increase_ms"),
+            ("tpot_p50_ms", "max_tpot_p50_ms", "max_tpot_increase_ms"),
+            ("peak_memory_gib", "max_peak_memory_gib", "max_peak_memory_increase_gib"),
+        ):
+            with self.subTest(field=field):
+                self.data["baseline"]["performance"][field] = 10
+                self.data["quantized"]["performance"][field] = 12
+                self.data["thresholds"] = {absolute: 12, increase: 2}
+                self.assertEqual(self.report()["threshold_status"], "pass")
+                self.data["quantized"]["performance"][field] = 12.001
+                self.assertEqual(self.report()["threshold_status"], "fail")
+                self.data["baseline"]["performance"][field] = None
+                result = self.report()
+                self.assertEqual(result["threshold_status"], "incomplete")
+                self.assertEqual(result["threshold_results"][absolute]["status"], "fail")
+                self.assertEqual(result["threshold_results"][increase]["status"], "incomplete")
+
+    def test_missing_candidate_observation(self):
+        self.data["quantized"]["performance"]["peak_memory_gib"] = None
+        result = self.report()
+        self.assertEqual(result["threshold_status"], "incomplete")
+        self.assertIsNone(result["threshold_results"]["max_peak_memory_gib"]["observed"])
+
+    def test_legacy_thresholds(self):
+        self.data["thresholds"] = {"max_accuracy_loss_pp": 0, "min_throughput_ratio": 1.2}
+        self.data["quantized"]["performance"]["ttft_p50_ms"] = 100
+        result = self.report()
+        self.assertEqual(result["threshold_status"], "pass")
+        self.assertEqual(result["threshold_results"].keys(), self.data["thresholds"].keys())
+
+    def test_unknown_threshold(self):
+        self.data["thresholds"]["max_mem_gb"] = 10
+        self.rejected("unsupported threshold")
